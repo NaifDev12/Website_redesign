@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore articleship, tax, audit and accounting career opportunities at Khaja & Sait." />
+  <title>Careers | Khaja &amp; Sait Chartered Accountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --black: #F7FBFF;
+      --charcoal: #E5E7EB;
+      --dark: #D1D5DB;
+      --mid: #A3A9B2;
+      --light: #1F2933;
+      --white: #1F2933;
+      --accent: #4B5563;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      line-height: 1.7;
+      isolation: isolate;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      --mid: #A3A9B2;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #1F2933;
+      border-bottom: 1px solid rgba(247,251,255,0.12);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo { font: 700 1.35rem var(--serif); color: var(--accent); }
+    .logo span { color: var(--mid); font-weight: 400; }
+    .back-link, .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid rgba(75,85,99,0.55);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .back-link:hover { background: var(--accent); color: #1F2933; transform: translateY(-2px); }
+    .cta:hover { background: var(--accent); color: #F7FBFF; transform: translateY(-2px); }
+    main, footer { position: relative; z-index: 1; }
+    main { padding: 54px 0 100px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(36px, 7vw, 78px);
+      margin-bottom: 70px;
+      border: 1px solid rgba(75,85,99,0.3);
+      background: linear-gradient(130deg, rgba(247,251,255,0.96), rgba(163,169,178,0.12));
+      backdrop-filter: blur(2px);
+    }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    h1 { max-width: 780px; margin: 0 0 20px; font-size: clamp(2.8rem, 8vw, 5.6rem); }
+    .hero p:not(.eyebrow) { max-width: 650px; margin: 0 0 30px; color: var(--light); }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); }
+    .section-heading p { max-width: 720px; margin: 0; color: var(--mid); }
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .role {
+      padding: 28px;
+      background: rgba(247,251,255,0.95);
+      border: 1px solid rgba(31,41,51,0.09);
+      backdrop-filter: blur(3px);
+    }
+    .role h3 { margin: 0 0 10px; color: var(--white); font-size: 1.35rem; }
+    .role p { margin: 0; color: var(--mid); }
+    .role-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .application {
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      margin-top: 70px;
+      padding: clamp(28px, 5vw, 48px);
+      background: #1F2933;
+      border-left: 3px solid var(--accent);
+      backdrop-filter: blur(5px);
+    }
+    .application h2 { margin: 0 0 14px; font-size: 2rem; }
+    .application p { color: var(--mid); }
+    .application .notice {
+      padding: 14px 18px;
+      background: rgba(75,85,99,0.08);
+      border-left: 2px solid var(--accent);
+      color: var(--light);
+    }
+    .application-form { display: grid; gap: 18px; margin-top: 28px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-group { display: grid; gap: 8px; min-width: 0; }
+    .form-group label {
+      color: var(--mid);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 13px 15px;
+      color: var(--white);
+      background: #1F2933;
+      border: 1px solid rgba(247,251,255,0.2);
+      border-radius: 0;
+      font: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 1px solid var(--accent);
+      border-color: var(--accent);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #A3A9B2; }
+    .form-group input[type="file"] { padding: 10px; }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+    .form-help, .form-status { color: var(--mid); font-size: 0.82rem; }
+    .form-status { min-height: 1.5em; margin: 0; }
+    .submit-button {
+      justify-self: start;
+      padding: 14px 22px;
+      color: #1F2933;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      font: 700 0.78rem var(--sans);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .submit-button:hover { background: var(--accent); transform: translateY(-2px); }
+    footer {
+      --mid: #A3A9B2;
+      --accent: #D1D5DB;
+      background: #1F2933;
+      padding: 26px 0;
+      border-top: 1px solid rgba(247,251,255,0.12);
+      color: var(--mid);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 680px) {
+      .roles { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav { min-height: 66px; }
+      .back-link { padding: 10px 12px; font-size: 0.66rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+    header, main > section, main article, footer {
+      background-image:
+        linear-gradient(135deg, transparent 49.65%, rgba(107,114,128,0.16) 50%, transparent 50.35%),
+        radial-gradient(circle, rgba(107,114,128,0.2) 1.1px, transparent 1.5px) !important;
+      background-size: 164px 164px, 42px 42px;
+      background-position: 0 0, 0 0;
+      background-attachment: fixed;
+      animation: sitePatternDrift 36s ease-in-out infinite alternate;
+    }
+    @keyframes sitePatternDrift {
+      to { background-position: 24px 18px, -20px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">Khaja <span>&amp;</span> Sait</a>
+      <a class="back-link" href="index.html">Back to main website</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Careers at Khaja &amp; Sait</p>
+      <h1>Build a career grounded in integrity.</h1>
+      <p>Work across tax, audit, accounting and business advisory with a team focused on rigorous thinking, clear communication and meaningful client service.</p>
+      <a class="cta" href="#application-heading">Submit your resume &rarr;</a>
+    </section>
+
+    <section aria-labelledby="career-areas">
+      <div class="section-heading">
+        <p class="eyebrow">Career paths</p>
+        <h2 id="career-areas">Explore our areas of work</h2>
+        <p>Our work spans compliance, reporting, assurance and advisory. These are career areas, not confirmation of current vacancies; please enquire about availability.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <span class="role-label">Students &amp; trainees</span>
+          <h3>CA Articleship</h3>
+          <p>Develop practical experience in audit, taxation, accounting and statutory compliance under professional supervision.</p>
+        </article>
+        <article class="role">
+          <span class="role-label">Tax practice</span>
+          <h3>Direct &amp; Indirect Tax</h3>
+          <p>Support tax research, return preparation, GST compliance, reconciliations and client advisory engagements.</p>
+        </article>
+        <article class="role">
+          <span class="role-label">Assurance</span>
+          <h3>Audit &amp; Assurance</h3>
+          <p>Contribute to statutory, internal and tax audits, financial reporting and assurance assignments.</p>
+        </article>
+        <article class="role">
+          <span class="role-label">Finance &amp; advisory</span>
+          <h3>Accounting &amp; Business Advisory</h3>
+          <p>Help clients with accounting operations, financial analysis, company-law compliance and business decisions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="application" aria-labelledby="application-heading">
+      <p class="eyebrow">Apply or enquire</p>
+      <h2 id="application-heading">Submit your resume</h2>
+      <p class="notice">No specific open vacancies are listed on this page. Use this form to enquire about current opportunities. Your email application will open in your email app; attach the selected resume file there to complete sending.</p>
+      <form class="application-form" id="careerApplication">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="applicantName">Full name</label>
+            <input id="applicantName" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="applicantEmail">Email address</label>
+            <input id="applicantEmail" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="applicantPhone">Phone number</label>
+            <input id="applicantPhone" name="phone" type="tel" autocomplete="tel" required />
+          </div>
+          <div class="form-group">
+            <label for="applicantRole">Role or practice area</label>
+            <select id="applicantRole" name="role" required>
+              <option value="" disabled selected>Select an area</option>
+              <option>CA Articleship</option>
+              <option>Direct &amp; Indirect Tax</option>
+              <option>Audit &amp; Assurance</option>
+              <option>Accounting &amp; Business Advisory</option>
+              <option>Other / General enquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="applicantQualification">Current qualification / course</label>
+            <input id="applicantQualification" name="qualification" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="applicantExperience">Relevant experience</label>
+            <input id="applicantExperience" name="experience" type="text" placeholder="For example: fresher or 2 years" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="applicantLocation">City / preferred location</label>
+            <input id="applicantLocation" name="location" type="text" autocomplete="address-level2" required />
+          </div>
+          <div class="form-group">
+            <label for="applicantLinkedIn">LinkedIn profile (optional)</label>
+            <input id="applicantLinkedIn" name="linkedin" type="url" placeholder="https://linkedin.com/in/..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="applicantMessage">Cover note</label>
+          <textarea id="applicantMessage" name="message" required placeholder="Tell us about your interests, availability and the experience relevant to this role."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="applicantResume">Resume / CV</label>
+          <input id="applicantResume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+          <span class="form-help">PDF or Word document. The file stays on your device; attach it to the email that opens after you submit.</span>
+        </div>
+        <button class="submit-button" type="submit">Prepare application email &rarr;</button>
+        <p class="form-status" id="applicationStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <div class="container">&copy; 2026 Khaja &amp; Sait. Chartered accountants since 1982. <a href="index.html#legal-library">Visit the CA &amp; Accounting Knowledge Hub</a>.</div>
+  </footer>
+  <script>
+    document.getElementById('careerApplication').addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const resume = document.getElementById('applicantResume').files[0];
+      const status = document.getElementById('applicationStatus');
+      if (!resume) {
+        status.textContent = 'Please select your resume or CV file.';
+        return;
+      }
+      if (!/\.(pdf|docx?)$/i.test(resume.name)) {
+        status.textContent = 'Please choose a PDF or Word document for your resume.';
+        return;
+      }
+      const fields = [
+        ['Name', formData.get('name')],
+        ['Email', formData.get('email')],
+        ['Phone', formData.get('phone')],
+        ['Role / practice area', formData.get('role')],
+        ['Qualification / course', formData.get('qualification')],
+        ['Relevant experience', formData.get('experience')],
+        ['Preferred location', formData.get('location')],
+        ['LinkedIn profile', formData.get('linkedin') || 'Not provided'],
+        ['Resume file to attach', resume.name],
+        ['Cover note', formData.get('message')]
+      ];
+      const body = fields.map(([label, value]) => `${label}: ${value}`).join('\n');
+      const subject = `Careers application - ${formData.get('name')} - ${formData.get('role')}`;
+      status.textContent = 'Your email app should open with your details. Attach the selected resume file to that email and send it to complete your application.';
+      window.location.href = `mailto:Khaja642@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>

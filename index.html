@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Khaja &amp; Sait is a Chennai-based chartered accountancy practice established in 1982, providing audit, tax, compliance and advisory services." />
+  <title>Khaja &amp; Sait | Chartered Accountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────── */
+    :root {
+      --black:      #F7FBFF;
+      --charcoal:   #E5E7EB;
+      --dark:       #D1D5DB;
+      --mid:        #6B7280;
+      --light:      #1F2933;
+      --offwhite:   #F7FBFF;
+      --white:      #1F2933;
+      --pure-white: #F7FBFF;
+      --navy-mid:   #E5E7EB;
+      --accent:     #4B5563;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'Inter', sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ─── Scroll Animation Base ─────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left  { opacity: 0; transform: translateX(-50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right { opacity: 0; transform: translateX(50px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.0s; }
+    .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
+    .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
+    .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
+    .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.4s; }
+    .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.5s; }
+    .stagger.visible > *:nth-child(n+7) { opacity:1; transform:none; }
+    .stagger.visible > *:nth-child(7) { transition-delay:0.6s; }
+    .stagger.visible > *:nth-child(8) { transition-delay:0.7s; }
+    .stagger.visible > *:nth-child(9) { transition-delay:0.8s; }
+    .stagger.visible > *:nth-child(10) { transition-delay:0.9s; }
+
+    /* ─── Motion & Interaction Effects ───────────────── */
+    .divider {
+      position: relative;
+      overflow: hidden;
+    }
+    .divider::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(247,251,255,0.8), transparent);
+      transform: translateX(-110%);
+    }
+    .visible .divider::after { animation: dividerSweep 1.2s ease 0.25s both; }
+    .service-card, .team-card, .stat-card, .blog-card, .testi-card,
+    .contact-icon, .testi-btn, .footer-socials a {
+      transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .service-card:hover, .team-card:hover, .stat-card:hover, .blog-card:hover {
+      box-shadow: 0 18px 44px rgba(31,41,51,0.28), 0 0 24px rgba(75,85,99,0.08);
+    }
+    .blog-img-pattern { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .blog-card:hover .blog-img-pattern { transform: scale(1.08); }
+    .testi-card { transition: transform 0.35s ease, border-color 0.35s ease; }
+    .testi-card:hover { transform: translateY(-5px); border-color: rgba(75,85,99,0.35); }
+    .contact-icon { transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease; }
+    .contact-item:hover .contact-icon {
+      transform: translateY(-4px) rotate(-6deg);
+      background: var(--accent);
+      color: var(--white);
+    }
+    .nav-cta, .btn-primary, .btn-outline, .form-submit {
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-cta::before, .btn-primary::before, .btn-outline::before, .form-submit::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(247,251,255,0.2), transparent);
+      transform: rotate(20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .nav-cta:hover::before, .btn-primary:hover::before,
+    .btn-outline:hover::before, .form-submit:hover::before { left: 140%; }
+
+    @keyframes dividerSweep {
+      to { transform: translateX(110%); }
+    }
+
+    /* ─── Section Utility ───────────────────────────── */
+    section { padding: 100px 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 40px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 0;
+      transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(247,251,255,0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(31,41,51,0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+    .nav-logo span { color: var(--mid); font-weight: 400; }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--light);
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent) !important;
+      transition: background 0.3s, color 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--accent); color: #F7FBFF !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--accent);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--mid); }
+
+    /* ═══════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 28px;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+    .hero-title .cursor {
+      display: inline-block;
+      width: 4px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: bottom;
+      animation: blink 1s step-end infinite;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--light);
+      max-width: 540px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1s forwards;
+    }
+    .btn-primary {
+      padding: 16px 40px;
+      background: var(--accent);
+      color: #F7FBFF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .btn-primary:hover { background: #4B5563; transform: translateY(-2px); }
+    .btn-outline {
+      padding: 16px 40px;
+      border: 1px solid rgba(75,85,99, 0.5);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(75,85,99,0.12); transform: translateY(-2px); }
+    .scroll-down {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mid);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.4s forwards;
+    }
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 1px solid var(--mid);
+      border-bottom: 1px solid var(--mid);
+      transform: rotate(45deg);
+      animation: bounce 1.5s ease infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(6px); }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       TICKER BAND
+    ═══════════════════════════════════════════════════ */
+    .ticker-band {
+      --mid: #A3A9B2;
+      --accent: #D1D5DB;
+      background: #1F2933;
+      border-top: 1px solid rgba(31,41,51,0.08);
+      border-bottom: 1px solid rgba(31,41,51,0.08);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 60px;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mid);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ticker-item::before { content: '◆'; font-size: 8px; color: var(--accent); opacity: 0.5; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════════ */
+    #about {
+      --charcoal: rgba(247,251,255,0.08);
+      --dark: rgba(247,251,255,0.08);
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      background: #1F2933;
+    }
+    #about .section-title, #team .section-title, #faq .section-title { color: #F7FBFF; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .stat-card {
+      background: var(--dark);
+      padding: 40px 32px;
+      border-left: 3px solid var(--accent);
+      transition: background 0.3s;
+    }
+    .stat-card:hover { background: rgba(247,251,255,0.14); }
+    .stat-number {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .about-text p {
+      color: var(--light);
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .about-text .highlight {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .badge {
+      padding: 8px 18px;
+      border: 1px solid rgba(247,251,255,0.2);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════════ */
+    #services { background: var(--black); }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      gap: 24px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--charcoal);
+      padding: 48px 36px;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s, background 0.4s, transform 0.4s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover { border-color: rgba(75,85,99,0.4); background: var(--dark); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 28px;
+      opacity: 0.75;
+    }
+    .service-num {
+      position: absolute;
+      top: 24px; right: 28px;
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(247,251,255,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       TEAM
+    ═══════════════════════════════════════════════════ */
+    #team {
+      --charcoal: rgba(247,251,255,0.08);
+      --dark: rgba(247,251,255,0.08);
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      --navy-mid: rgba(247,251,255,0.06);
+      background: #1F2933;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .team-card {
+      background: var(--dark);
+      padding: 40px 36px;
+      text-align: center;
+      transition: background 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .team-card:hover { background: rgba(247,251,255,0.14); transform: translateY(-4px); }
+    .team-card:hover::after { transform: scaleX(1); }
+    .team-avatar {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--navy-mid);
+      border: 2px solid rgba(247,251,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: zoom-in;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .team-card:hover .team-avatar {
+      transform: scale(1.06);
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(75,85,99,0.25);
+    }
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .team-card:hover .team-avatar img { transform: scale(1.06); }
+    .team-card h3 {
+      display: inline-block;
+      padding: 4px 10px;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent);
+      transition: color 0.3s ease, background 0.3s ease, text-shadow 0.3s ease;
+    }
+    .team-card:hover h3 {
+      color: var(--white);
+      background: rgba(75,85,99,0.18);
+      text-shadow: 0 0 16px rgba(75,85,99,0.45);
+    }
+    .team-role {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+    .team-photo-note {
+      max-width: 190px;
+      margin: -14px auto 20px;
+      color: var(--mid);
+      font-size: 0.68rem;
+      line-height: 1.5;
+    }
+    .team-details {
+      display: grid;
+      gap: 8px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    .team-details div {
+      display: grid;
+      gap: 2px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(247,251,255,0.12);
+    }
+    .team-details dt {
+      color: var(--mid);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .team-details dd {
+      color: var(--light);
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+    .team-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      border-bottom: 1px solid rgba(247,251,255,0.12);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .team-social a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ─── Editable Firm Particulars ─────────────────── */
+    #firm-particulars { background: var(--black); }
+    .particulars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .particular-card {
+      padding: 26px;
+      background: var(--charcoal);
+      border-top: 2px solid var(--accent);
+    }
+    .particular-card h3 {
+      margin-bottom: 14px;
+      color: var(--accent);
+      font: 700 1.15rem var(--serif);
+    }
+    .particular-card p {
+      color: var(--light);
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+    .particular-card p + p { margin-top: 10px; }
+    .particulars-notice {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent);
+      background: rgba(75,85,99,0.08);
+      color: var(--light);
+      font-size: 0.82rem;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════════ */
+    #testimonials {
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --dark: #1F2933;
+      --accent: #D1D5DB;
+      background: #1F2933;
+      overflow: hidden;
+    }
+    #testimonials .section-title { color: #F7FBFF; }
+    .testi-header { margin-bottom: 60px; }
+    .testi-track-wrap { overflow: hidden; position: relative; }
+    .testi-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testi-card {
+      flex: 0 0 min(420px, 100%);
+      min-width: 0;
+      background: rgba(31,41,51,0.96);
+      padding: 48px 40px;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid rgba(247,251,255,0.16);
+      backdrop-filter: blur(8px);
+    }
+    .testi-quote {
+      font-family: var(--serif);
+      font-size: 5rem;
+      line-height: 0.5;
+      color: rgba(75,85,99,0.35);
+      margin-bottom: 24px;
+    }
+    .testi-text {
+      font-size: 1rem;
+      color: var(--light);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+    .testi-stars { color: var(--accent); letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 16px; }
+    .testi-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--dark);
+      border: 1px solid rgba(247,251,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .testi-name { font-weight: 600; font-size: 0.95rem; color: var(--accent); }
+    .testi-company { font-size: 12px; color: var(--mid); letter-spacing: 1px; }
+    .testi-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .testi-btn {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(247,251,255,0.25);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .testi-btn:hover { background: var(--accent); color: #1F2933; border-color: var(--accent); }
+    .testi-dots { display: flex; gap: 8px; margin-left: auto; }
+    .testi-dot {
+      width: 24px; height: 2px;
+      background: rgba(247,251,255,0.2);
+      transition: background 0.3s, width 0.3s;
+      cursor: pointer;
+    }
+    .testi-dot.active { background: var(--accent); width: 40px; }
+
+    /* ═══════════════════════════════════════════════════
+       BLOG
+    ═══════════════════════════════════════════════════ */
+    #blog { background: var(--charcoal); }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .blog-card {
+      background: var(--dark);
+      overflow: hidden;
+      transition: transform 0.4s;
+    }
+    .blog-card:hover { transform: translateY(-4px); }
+    .blog-img {
+      height: 180px;
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blog-img-pattern {
+      width: 100%;
+      height: 100%;
+      opacity: 0.5;
+    }
+    .blog-body { padding: 32px 28px; }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .blog-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1F2933;
+      background: var(--accent);
+      padding: 4px 10px;
+    }
+    .blog-date {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 1px;
+    }
+    .blog-card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .blog-card p {
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .read-more {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(31,41,51,0.2);
+      padding-bottom: 2px;
+      transition: gap 0.3s, border-color 0.3s;
+    }
+    .read-more:hover { gap: 14px; border-color: var(--accent); }
+
+    /* ═══════════════════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════════════════ */
+    #faq {
+      --charcoal: rgba(247,251,255,0.08);
+      --dark: rgba(247,251,255,0.08);
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      background: #1F2933;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 2px; }
+    .faq-item {
+      background: var(--charcoal);
+      border-left: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .faq-item.open { border-color: var(--accent); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: left;
+      gap: 16px;
+      transition: background 0.3s;
+    }
+    .faq-question:hover { background: var(--dark); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(247,251,255,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform 0.4s, background 0.3s, color 0.3s;
+      color: var(--accent);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--accent); color: #1F2933; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-answer-inner { padding: 0 28px 24px; color: var(--mid); font-size: 0.9rem; line-height: 1.8; }
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    /* ═══════════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════════ */
+    #contact { background: var(--charcoal); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 28px;
+      color: var(--accent);
+    }
+    .contact-info p {
+      color: var(--mid);
+      margin-bottom: 40px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(31,41,51,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .contact-item-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 4px;
+    }
+    .contact-item-val { font-size: 0.95rem; color: var(--light); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark);
+      border: 1px solid rgba(31,41,51,0.1);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+      appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--mid); opacity: 0.6; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: rgba(75,85,99,0.65); }
+    .form-group select option { background: var(--dark); color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      padding: 16px 40px;
+      background: var(--accent);
+      color: #F7FBFF;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      align-self: flex-start;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .form-submit:hover { background: var(--accent); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    footer {
+      --mid: #A3A9B2;
+      --light: #F7FBFF;
+      --white: #F7FBFF;
+      --accent: #D1D5DB;
+      background: #1F2933;
+      border-top: 1px solid rgba(247,251,255,0.12);
+      padding: 60px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 16px; display: block; }
+    .footer-brand p { font-size: 0.875rem; color: var(--mid); line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: var(--light);
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(247,251,255,0.12);
+      padding-top: 28px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 12px; color: var(--mid); }
+    .daily-proverb {
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 0 0 28px;
+    }
+    .daily-proverb-label {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .daily-proverb p {
+      color: var(--light);
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(31,41,51,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: var(--mid);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .footer-socials a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── News, Knowledge Bank & Calculators ─────────── */
+    #resources { background: var(--black); }
+    .resources-intro { max-width: 720px; color: var(--mid); margin: -8px 0 48px; }
+    .resource-subhead {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 10px;
+    }
+    .resource-heading-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .resource-updated { color: var(--mid); font-size: 0.78rem; letter-spacing: 1px; }
+    .headline-actions { display: flex; align-items: center; gap: 16px; }
+    .headline-refresh {
+      color: var(--accent);
+      border: 1px solid rgba(75,85,99,0.5);
+      padding: 8px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+    .headline-refresh:hover { background: var(--accent); color: #F7FBFF; }
+    .headline-refresh:disabled { cursor: wait; opacity: 0.6; }
+    .headline-grid, .knowledge-grid, .calculator-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .headline-card, .knowledge-card, .calculator-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(31,41,51,0.08);
+      padding: 26px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .headline-card:hover, .knowledge-card:hover, .calculator-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(75,85,99,0.45);
+      box-shadow: 0 16px 38px rgba(31,41,51,0.25);
+    }
+    .headline-meta, .knowledge-category {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .headline-card h4, .knowledge-card h4 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .headline-card p, .knowledge-card p {
+      color: var(--mid);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .resource-link {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .resource-link:hover { color: #4B5563; }
+    .resource-block { margin-top: 88px; }
+    .knowledge-search {
+      width: min(100%, 420px);
+      background: var(--charcoal);
+      border: 1px solid rgba(31,41,51,0.15);
+      color: #F7FBFF;
+      font: inherit;
+      padding: 13px 16px;
+      outline: none;
+    }
+    .knowledge-search:focus { border-color: var(--accent); }
+    .knowledge-search::placeholder { color: var(--mid); }
+    .state-tax-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 20px;
+      background: var(--charcoal);
+      border-left: 2px solid var(--accent);
+    }
+    .state-tax-tools select {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 12px 14px;
+      background: var(--dark);
+      border: 1px solid rgba(31,41,51,0.15);
+      color: var(--white);
+      font: inherit;
+    }
+    .state-tax-tools select:focus { outline: 1px solid var(--accent); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .state-tax-tools .btn-primary[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .state-tax-note {
+      flex-basis: 100%;
+      color: var(--mid);
+      font-size: 0.78rem;
+    }
+    .knowledge-grid { margin-top: 28px; }
+    .knowledge-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .knowledge-card[hidden], #knowledgeEmpty[hidden] { display: none !important; }
+    .knowledge-card .resource-link { margin-top: auto; }
+    .resource-empty { color: var(--mid); padding: 24px 0; }
+    .calculator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .calculator-card h4 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .calculator-card > p { color: var(--mid); font-size: 0.82rem; margin-bottom: 20px; }
+    .calculator-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .calculator-form .form-group { min-width: 0; }
+    .calculator-form label { font-size: 10px; }
+    .calculator-form input, .calculator-form select {
+      background: var(--dark);
+      border: 1px solid rgba(31,41,51,0.12);
+      color: var(--white);
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+    .calculator-form input:focus, .calculator-form select:focus {
+      outline: 1px solid var(--accent);
+      border-color: var(--accent);
+    }
+    .calculator-submit {
+      grid-column: 1 / -1;
+      justify-self: start;
+      background: var(--accent);
+      color: #F7FBFF;
+      padding: 11px 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .calculator-submit:hover { background: var(--accent); transform: translateY(-2px); }
+    .calculator-result {
+      grid-column: 1 / -1;
+      padding: 14px;
+      border-left: 2px solid var(--accent);
+      background: rgba(75,85,99,0.08);
+      color: var(--light);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .calculator-result[hidden] { display: none; }
+    .calculator-result strong { color: var(--white); }
+    .resource-disclaimer {
+      color: var(--mid);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      margin-top: 24px;
+    }
+    #legal-library { background: var(--charcoal); }
+    .legal-hero-banner {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(36px, 7vw, 76px);
+      margin-bottom: 60px;
+      border: 1px solid rgba(75,85,99,0.28);
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(75,85,99,0.2), transparent 44%),
+        linear-gradient(130deg, #1F2933 10%, #1F2933 100%);
+    }
+    .legal-hero-banner::after {
+      content: '§';
+      position: absolute;
+      z-index: -1;
+      right: 6%;
+      top: -0.28em;
+      color: rgba(247,251,255,0.035);
+      font-family: var(--serif);
+      font-size: clamp(14rem, 36vw, 30rem);
+      line-height: 1;
+    }
+    .legal-hero-banner .section-title { max-width: 800px; }
+    .legal-hero-banner p:not(.section-label) {
+      max-width: 680px;
+      color: var(--mid);
+      margin-bottom: 28px;
+    }
+    .legal-library-heading { margin-bottom: 24px; }
+    .legal-quicklinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 56px;
+    }
+    .legal-quicklinks a {
+      padding: 9px 14px;
+      border: 1px solid rgba(31,41,51,0.16);
+      color: var(--light);
+      font-size: 0.78rem;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .legal-quicklinks a:hover {
+      border-color: var(--accent);
+      background: rgba(75,85,99,0.1);
+      color: var(--white);
+    }
+    .career-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 32px;
+      margin-top: 60px;
+      background: var(--charcoal);
+      border-left: 3px solid var(--accent);
+    }
+    .career-cta h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 6px; }
+    .career-cta p { color: var(--mid); }
+
+    /* ─── Responsive ────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .headline-grid, .knowledge-grid, .calculator-grid { grid-template-columns: 1fr; }
+      .resource-heading-row { align-items: flex-start; flex-direction: column; }
+      .resource-block { margin-top: 64px; }
+      .career-cta { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .particulars-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .calculator-form { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-eyebrow, .hero-title, .hero-sub, .hero-btns, .scroll-down {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal, .reveal-left, .reveal-right, .stagger > * {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    #navbar, section, .ticker-band, footer {
+      background-image:
+        linear-gradient(135deg, transparent 49.65%, rgba(107,114,128,0.16) 50%, transparent 50.35%),
+        radial-gradient(circle, rgba(107,114,128,0.2) 1.1px, transparent 1.5px) !important;
+      background-size: 164px 164px, 42px 42px;
+      background-position: 0 0, 0 0;
+      background-attachment: fixed;
+      animation: sitePatternDrift 36s ease-in-out infinite alternate;
+    }
+    @keyframes sitePatternDrift {
+      to { background-position: 24px 18px, -20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Khaja <span>&</span> Sait</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#firm-particulars">Firm Details</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#legal-library">Legal Hub</a></li>
+        <li><a href="#blog">Practice Areas</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"         onclick="closeMobile()">About</a>
+  <a href="#firm-particulars" onclick="closeMobile()">Firm Details</a>
+  <a href="#services"      onclick="closeMobile()">Services</a>
+  <a href="#team"          onclick="closeMobile()">Team</a>
+  <a href="#testimonials"  onclick="closeMobile()">Client Sectors</a>
+  <a href="#legal-library" onclick="closeMobile()">Legal &amp; Knowledge Hub</a>
+  <a href="#blog"          onclick="closeMobile()">Practice Areas</a>
+  <a href="#faq"           onclick="closeMobile()">FAQ</a>
+  <a href="careers.html"   onclick="closeMobile()">Careers</a>
+  <a href="#contact"       onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Chartered Accountants &bull; Est. 1982</p>
+      <h1 class="hero-title"><span id="typewriter"></span><span class="cursor"></span></h1>
+      <p class="hero-sub">Chartered accountancy, audit, tax and advisory services for domestic and multinational entities.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Our Services</a>
+        <a href="#contact" class="btn-outline">Get a Consultation</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- Ticker Band -->
+<div class="ticker-band">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">Audit &amp; Assurance</span>
+    <span class="ticker-item">Compliance &amp; Advisory</span>
+    <span class="ticker-item">Tax Consulting</span>
+    <span class="ticker-item">GST &amp; VAT</span>
+    <span class="ticker-item">Transfer Pricing</span>
+    <span class="ticker-item">International Taxation</span>
+    <span class="ticker-item">Audit &amp; Assurance</span>
+    <span class="ticker-item">Compliance &amp; Advisory</span>
+    <span class="ticker-item">Tax Consulting</span>
+    <span class="ticker-item">GST &amp; VAT</span>
+    <span class="ticker-item">Transfer Pricing</span>
+    <span class="ticker-item">International Taxation</span>
+  </div>
+</div>
+
+<!-- ════════════════════ ABOUT ════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-stats stagger">
+        <div class="stat-card">
+          <div class="stat-number" data-target="1982" data-suffix="">0</div>
+          <div class="stat-label">Established</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="8" data-suffix="">0</div>
+          <div class="stat-label">Audit categories in firm overview</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="4" data-suffix="">0</div>
+          <div class="stat-label">Core service areas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="5" data-suffix="">0</div>
+          <div class="stat-label">Named professionals</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title">Chartered Accountants<br/>Since 1982</h2>
+        <div class="divider"></div>
+        <p class="highlight">Chartered accountants, corporate financial advisors and tax consultants.</p>
+        <p>Khaja &amp; Sait states that it has served clients since 1982, providing financial solutions and professional advice to domestic and multinational entities.</p>
+        <p>The firm's client sectors include proprietorships, trusts, corporates, real estate, FMCG, multinational enterprises and export-oriented units.</p>
+        <div class="about-badges">
+          <span class="badge">Audit &amp; Assurance</span>
+          <span class="badge">Tax Consulting</span>
+          <span class="badge">Corporate Advisory</span>
+          <span class="badge">Domestic &amp; Multinational Clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FIRM PARTICULARS ════════════════════ -->
+<section id="firm-particulars">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:36px;">
+      <p class="section-label">Firm information</p>
+      <h2 class="section-title">Firm Particulars</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="particulars-grid stagger">
+      <article class="particular-card">
+        <h3>Firm &amp; establishment</h3>
+        <p><strong>Firm name:</strong> Khaja &amp; Sait</p>
+        <p><strong>Established:</strong> 1982</p>
+        <p><strong>Practice:</strong> Chartered accountants, corporate financial advisors and tax consultants</p>
+      </article>
+      <article class="particular-card">
+        <h3>Office &amp; contact</h3>
+        <p><strong>Address:</strong> No. 7, Sheshadripuram, 1st Main Road, Baby Nagar, Taramani, Seshadripuram, Velachery, Chennai, Tamil Nadu 600042</p>
+        <p><strong>Telephone:</strong> <a href="tel:+919841299072">+91 98412 99072</a> / <a href="tel:+918885872272">+91 88858 72272</a></p>
+        <p><strong>Email:</strong> <a href="mailto:Khaja642@hotmail.com">Khaja642@hotmail.com</a> / <a href="mailto:Khaja_sait@yahoo.co.in">Khaja_sait@yahoo.co.in</a></p>
+      </article>
+      <article class="particular-card">
+        <h3>Clients &amp; sectors</h3>
+        <p>The firm lists domestic and multinational entities among its clients, including proprietorships, trusts, corporates, real estate and FMCG businesses, multinational enterprises and export-oriented units.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ SERVICES ════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="reveal">
+          <p class="section-label">What We Offer</p>
+          <h2 class="section-title">Audit, Tax &amp; <br/>Advisory Services</h2>
+        <div class="divider"></div>
+      </div>
+      <p class="reveal" style="max-width:340px; color:var(--mid); font-size:0.9rem; line-height:1.8;">
+        The firm's published services cover audit and assurance, compliance, tax consulting, and GST/VAT, with related corporate and cross-border advisory.
+      </p>
+    </div>
+    <div class="services-grid stagger">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <rect x="6" y="6" width="36" height="36" rx="2"/><line x1="14" y1="18" x2="34" y2="18"/><line x1="14" y1="24" x2="34" y2="24"/><line x1="14" y1="30" x2="26" y2="30"/>
+        </svg>
+        <h3>Audit &amp; Assurance</h3>
+        <p>Statutory, bank, tax, transfer-pricing, TNVAT/GST, management-efficiency, internal, special and investigation audits, including work for trusts, co-operative societies and NGOs. The practice also lists due diligence and transaction advisory.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <circle cx="24" cy="24" r="18"/><path d="M24 10v4M24 34v4M10 24h4M34 24h4"/><circle cx="24" cy="24" r="8"/>
+        </svg>
+        <h3>Compliance &amp; Advisory</h3>
+        <p>Advance-tax and company, LLP and FEMA compliance; company-law advice; board and AGM support, minutes and records; regulator representation; payroll and project-finance support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <path d="M8 40V20l16-12 16 12v20"/><rect x="18" y="28" width="12" height="12"/>
+        </svg>
+        <h3>Tax Consulting</h3>
+        <p>Income-tax advice, assessments and appeals, domestic and international taxation, transfer pricing, tribunal representation, tax updates, case-law research and opinions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <path d="M24 4l18 10v20L24 44 6 34V14z"/><polyline points="24,4 24,24 42,14"/>
+        </svg>
+        <h3>GST, VAT &amp; Sales Tax</h3>
+        <p>GST compliance and indirect-tax support, plus VAT services including TIN and turnover guidance, registration, returns, tax deposits, amendments and online filing.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <polyline points="6,36 18,24 26,32 42,14"/><circle cx="42" cy="14" r="4"/>
+        </svg>
+        <h3>Corporate &amp; Transaction Advisory</h3>
+        <p>Due diligence, mergers and acquisitions, joint ventures and wholly owned subsidiaries, investment support, business structuring and Companies Act advisory.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#4B5563" stroke-width="1.5">
+          <rect x="6" y="14" width="36" height="26" rx="2"/><path d="M14 14V10a10 10 0 0 1 20 0v4"/>
+        </svg>
+        <h3>International Tax &amp; Cross-Border Advisory</h3>
+        <p>International tax matters, transfer pricing, cross-border transactions and agreements, India-entry and joint-venture support, and advisory for infrastructure, real estate and startups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TEAM ════════════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:60px;">
+      <p class="section-label">The People</p>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="resources-intro">The firm's listed professionals bring experience across audit, taxation, corporate advisory and compliance. They are supported by semi-qualified professionals, audit assistants and trainees.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="team-grid stagger">
+      <div class="team-card">
+        <div class="team-avatar">TT</div>
+        <h3>T.M. Tajudeen</h3>
+        <p class="team-role">Founding Partner</p>
+        <dl class="team-details">
+          <div><dt>Qualification</dt><dd>B.Com., F.C.A.</dd></div>
+          <div><dt>Expertise</dt><dd>Corporate statutory and internal audits; domestic and international taxation</dd></div>
+          <div><dt>Additional focus</dt><dd>Crisis management</dd></div>
+        </dl>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">KM</div>
+        <h3>S.M. Khaja Muyeenuddeen</h3>
+        <p class="team-role">Founding Partner</p>
+        <dl class="team-details">
+          <div><dt>Qualification</dt><dd>B.Sc., DIIT (ICAI), F.C.A., Grad. C.W.A.</dd></div>
+          <div><dt>Career</dt><dd>Started in 1983</dd></div>
+          <div><dt>Distinctions</dt><dd>CA Final All India rank 12; ICAI Diploma in International Taxation rank 2 (2017)</dd></div>
+          <div><dt>Expertise</dt><dd>Audit, taxation, transfer pricing, cross-border transactions, business structuring, GST and startup advisory</dd></div>
+        </dl>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">PS</div>
+        <h3>P.R. Sujaya</h3>
+        <p class="team-role">Associate</p>
+        <dl class="team-details">
+          <div><dt>Qualification</dt><dd>B.Com., A.C.A.</dd></div>
+        </dl>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SK</div>
+        <h3>Shyam Kedia</h3>
+        <p class="team-role">Junior Partner</p>
+        <dl class="team-details">
+          <div><dt>Qualification</dt><dd>A.C.A.</dd></div>
+          <div><dt>Distinction</dt><dd>CA Foundation All India rank 10</dd></div>
+        </dl>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SB</div>
+        <h3>S. Balamurugan</h3>
+        <p class="team-role">Team Member</p>
+        <dl class="team-details">
+          <div><dt>Qualification</dt><dd>A.C.A.</dd></div>
+        </dl>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">K&amp;S</div>
+        <h3>Professional Staff</h3>
+        <p class="team-role">Audit Assistants &amp; Trainees</p>
+        <dl class="team-details">
+          <div><dt>Team</dt><dd>Semi-qualified professionals, audit assistants and trainees support the firm's engagements.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TESTIMONIALS ════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header reveal">
+      <p class="section-label">Who We Serve</p>
+      <h2 class="section-title">Client Sectors</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-quote">01</div>
+          <p class="testi-text">The firm lists proprietorships among the domestic entities it serves.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div><div class="testi-name">Proprietorships</div><div class="testi-company">Client sector</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">02</div>
+          <p class="testi-text">Trusts are included in the firm's client base, with audit services listed for trusts and other organisations.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">T</div>
+            <div><div class="testi-name">Trusts</div><div class="testi-company">Client sector</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">03</div>
+          <p class="testi-text">The firm lists corporate entities and real-estate businesses among the sectors it serves.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">C</div>
+            <div><div class="testi-name">Corporates &amp; Real Estate</div><div class="testi-company">Client sectors</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">04</div>
+          <p class="testi-text">FMCG is among the industries specifically named in the firm's published client profile.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">F</div>
+            <div><div class="testi-name">FMCG</div><div class="testi-company">Client sector</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">05</div>
+          <p class="testi-text">The firm also lists multinational enterprises and export-oriented units among its clients.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div><div class="testi-name">MNEs &amp; EOUs</div><div class="testi-company">Client sectors</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button class="testi-btn" id="testiPrev">&#8592;</button>
+      <button class="testi-btn" id="testiNext">&#8594;</button>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ LEGAL & KNOWLEDGE HUB ════════════════ -->
+<section id="legal-library">
+  <div class="container">
+    <div class="legal-hero-banner reveal">
+      <p class="section-label">India · Official legislation &amp; professional standards</p>
+      <h2 class="section-title">The CA &amp; Accounting<br/>Knowledge Hub</h2>
+      <div class="divider"></div>
+      <p>Explore primary sources for income tax, GST, company law, accounting standards, audit, financial regulation and business compliance. Search this directory or jump directly to a regulator.</p>
+      <a href="#legal-directory" class="btn-primary">Explore the law directory</a>
+    </div>
+
+    <div class="resource-heading-row legal-library-heading reveal" id="legal-directory">
+      <div>
+        <p class="section-label">Searchable official sources</p>
+        <h3 class="resource-subhead">Laws, Rules, Standards &amp; Circulars</h3>
+      </div>
+      <input class="knowledge-search" id="knowledgeSearch" type="search" placeholder="Search income tax, GST, audit, FEMA..." aria-label="Search the legal and accounting directory" />
+    </div>
+
+    <div class="knowledge-grid" id="knowledgeGrid">
+      <article class="knowledge-card" data-search="income tax income-tax act 2025 1961 legislation rules tax code direct tax cbdt current previous year finance act">
+        <div class="knowledge-category">Direct tax · Acts &amp; Rules</div>
+        <h4>Income-tax Acts &amp; Rules</h4>
+        <p>Use the Income Tax Department's legal resources for current and prior-year income-tax legislation, rules, forms, Finance Act changes, and transition guidance.</p>
+        <a class="resource-link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax Department &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="income tax cbdt circulars notifications instructions clarifications orders direct tax">
+        <div class="knowledge-category">Direct tax · Updates</div>
+        <h4>CBDT Circulars &amp; Notifications</h4>
+        <p>Find department circulars, notifications, instructions and official updates that explain administration and implementation of direct-tax law.</p>
+        <a class="resource-link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="income tax forms returns itr tds tcs tax audit international tax treaty dtAA portal">
+        <div class="knowledge-category">Direct tax · Compliance</div>
+        <h4>Returns, TDS, Forms &amp; Tax Treaties</h4>
+        <p>Official filing, tax-payment, TDS/TCS, audit-report and e-proceeding services, with taxpayer guidance and treaty-related resources.</p>
+        <a class="resource-link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">e-Filing portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="gst cgst act central goods services tax act rules central tax">
+        <div class="knowledge-category">GST · Central</div>
+        <h4>CGST Act &amp; Rules</h4>
+        <p>Primary central GST legislation and rules, read with subsequent amendments, notifications and applicable GST Council decisions.</p>
+        <a class="resource-link" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC official portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="igst act integrated goods services tax interstate supply">
+        <div class="knowledge-category">GST · Interstate</div>
+        <h4>IGST Act &amp; Rules</h4>
+        <p>Official central resources for integrated GST, interstate supplies, place-of-supply rules and related notifications.</p>
+        <a class="resource-link" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC official portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="utgst act union territory goods services tax rules">
+        <div class="knowledge-category">GST · Union territories</div>
+        <h4>UTGST Act &amp; Rules</h4>
+        <p>Find Union Territory GST legislation and related central guidance. State and UT amendments may also apply.</p>
+        <a class="resource-link" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC official portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="gst compensation to states act cess rules">
+        <div class="knowledge-category">GST · Cess</div>
+        <h4>GST Compensation Cess</h4>
+        <p>Official legislation and notifications concerning compensation cess, rates and applicable goods.</p>
+        <a class="resource-link" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC official portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="gst portal returns registration payments input tax credit notifications circulars">
+        <div class="knowledge-category">GST · Services &amp; updates</div>
+        <h4>GST Portal &amp; GST Council</h4>
+        <p>Access GST registration, returns and payment services, plus Council meeting materials and recommendations. Confirm legal effect in the notified text.</p>
+        <a class="resource-link" href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST Portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="vat value added tax state vat legacy continuing tax petrol diesel petroleum crude natural gas aviation turbine fuel alcohol liquor human consumption state laws rates returns cst central sales tax interstate">
+        <div class="knowledge-category">Indirect tax · State VAT &amp; CST</div>
+        <h4>VAT &amp; Central Sales Tax (CST)</h4>
+        <p>GST replaced VAT on most supplies from 1 July 2017. State VAT continues to apply to specified products outside GST, including alcoholic liquor for human consumption and petroleum products notified for GST in the future; applicable goods, rates, returns and procedures depend on state law. CST may also remain relevant to qualifying inter-state sales outside GST.</p>
+        <a class="resource-link" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">Search state VAT &amp; CST legislation on India Code &rarr;</a>
+        <a class="resource-link" href="https://www.gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">GST Council &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="companies act 2013 company law rules mca notifications forms roc">
+        <div class="knowledge-category">Company law</div>
+        <h4>Companies Act &amp; Rules</h4>
+        <p>Corporate filings, rules, forms, notifications and company-law services from the Ministry of Corporate Affairs.</p>
+        <a class="resource-link" href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Corporate Affairs &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="limited liability partnership llp act 2008 rules mca">
+        <div class="knowledge-category">Company law</div>
+        <h4>LLP Act &amp; Rules</h4>
+        <p>Official Limited Liability Partnership legislation, rules, forms and filing services.</p>
+        <a class="resource-link" href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">MCA portal &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="accounting standards ind as indian accounting standards companies rules icai">
+        <div class="knowledge-category">Accounting standards</div>
+        <h4>Accounting Standards &amp; Ind AS</h4>
+        <p>ICAI accounting-standard resources and guidance. Confirm notified standards and applicability for the entity and reporting period.</p>
+        <a class="resource-link" href="https://www.icai.org/post/accounting-standards" target="_blank" rel="noopener noreferrer">ICAI Accounting Standards &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="auditing assurance standards sa audit quality management ethics icai">
+        <div class="knowledge-category">Audit &amp; assurance</div>
+        <h4>Auditing &amp; Assurance Standards</h4>
+        <p>Professional standards and guidance for audit, assurance engagements and quality management.</p>
+        <a class="resource-link" href="https://www.icai.org/post/auditing-assurance-standards" target="_blank" rel="noopener noreferrer">ICAI Audit Standards &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="cost accounting standards icmai cost audit cost records">
+        <div class="knowledge-category">Cost accounting</div>
+        <h4>Cost Accounting &amp; Cost Audit</h4>
+        <p>Cost accounting standards, cost-audit resources and professional guidance from the Institute of Cost Accountants of India.</p>
+        <a class="resource-link" href="https://icmai.in/" target="_blank" rel="noopener noreferrer">ICMAI &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="fema foreign exchange management act rbi regulations overseas investment foreign direct investment">
+        <div class="knowledge-category">Financial regulation</div>
+        <h4>FEMA &amp; Foreign Exchange</h4>
+        <p>RBI Foreign Exchange Management Act notifications, regulations and directions for cross-border transactions.</p>
+        <a class="resource-link" href="https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx" target="_blank" rel="noopener noreferrer">RBI FEMA notifications &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="rbi act banking regulation act master directions prudential norms notifications">
+        <div class="knowledge-category">Financial regulation</div>
+        <h4>RBI Acts, Directions &amp; Notifications</h4>
+        <p>Reserve Bank of India Acts, regulations, master directions, circulars and prudential guidance for regulated entities.</p>
+        <a class="resource-link" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">Reserve Bank of India &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="sebi securities act regulations circulars listed companies intermediaries securities market">
+        <div class="knowledge-category">Capital markets</div>
+        <h4>SEBI Acts &amp; Regulations</h4>
+        <p>Securities-market legislation, regulations, circulars and compliance resources issued by SEBI.</p>
+        <a class="resource-link" href="https://www.sebi.gov.in/legal.html" target="_blank" rel="noopener noreferrer">SEBI Legal Resources &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="insolvency bankruptcy code ibc regulations resolution insolvency ibbi">
+        <div class="knowledge-category">Insolvency</div>
+        <h4>Insolvency &amp; Bankruptcy Code</h4>
+        <p>IBBI codes, regulations, circulars and resources for insolvency professionals and resolution processes.</p>
+        <a class="resource-link" href="https://ibbi.gov.in/" target="_blank" rel="noopener noreferrer">IBBI &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="customs act customs tariff customs duty cbic">
+        <div class="knowledge-category">Customs &amp; trade</div>
+        <h4>Customs Act &amp; Tariff</h4>
+        <p>CBIC resources for customs law, tariff, notifications, trade procedures and customs compliance.</p>
+        <a class="resource-link" href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="foreign trade policy dgft import export trade regulations">
+        <div class="knowledge-category">Customs &amp; trade</div>
+        <h4>Foreign Trade Policy &amp; DGFT</h4>
+        <p>Foreign Trade Policy, import-export procedures, authorisations and official DGFT public notices.</p>
+        <a class="resource-link" href="https://www.dgft.gov.in/CP/" target="_blank" rel="noopener noreferrer">Directorate General of Foreign Trade &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="competition act competition commission india combinations antitrust">
+        <div class="knowledge-category">Business regulation</div>
+        <h4>Competition Act &amp; CCI</h4>
+        <p>Competition legislation, regulations, orders and merger-combination resources from the Competition Commission of India.</p>
+        <a class="resource-link" href="https://www.cci.gov.in/" target="_blank" rel="noopener noreferrer">Competition Commission of India &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="epf provident fund act epfo employees provident fund organisation">
+        <div class="knowledge-category">Payroll &amp; employment</div>
+        <h4>EPF Act &amp; EPFO Compliance</h4>
+        <p>Employee provident-fund services, employer compliance information and official EPFO updates.</p>
+        <a class="resource-link" href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer">EPFO &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="esi act employees state insurance esic employer compliance">
+        <div class="knowledge-category">Payroll &amp; employment</div>
+        <h4>ESI Act &amp; ESIC Compliance</h4>
+        <p>Employee State Insurance resources, employer services and official ESIC information.</p>
+        <a class="resource-link" href="https://www.esic.gov.in/" target="_blank" rel="noopener noreferrer">ESIC &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="labour codes wages industrial relations social security occupational safety labour ministry">
+        <div class="knowledge-category">Payroll &amp; employment</div>
+        <h4>Labour Codes &amp; Ministry Resources</h4>
+        <p>Official labour legislation, notifications and implementation updates from the Ministry of Labour and Employment.</p>
+        <a class="resource-link" href="https://labour.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Labour &amp; Employment &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="micro small medium enterprises msme udyam delayed payments act">
+        <div class="knowledge-category">Business compliance</div>
+        <h4>MSME &amp; Udyam</h4>
+        <p>Official MSME information and Udyam registration services for micro, small and medium enterprises.</p>
+        <a class="resource-link" href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer">Udyam Registration &rarr;</a>
+      </article>
+      <article class="knowledge-card" data-search="official gazette india acts rules amendments notifications legislation india code">
+        <div class="knowledge-category">Primary legislation</div>
+        <h4>India Code &amp; Gazette of India</h4>
+        <p>Search central Acts and subordinate legislation in India Code, and check the e-Gazette for enacted amendments and official notifications.</p>
+        <a class="resource-link" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code &rarr;</a>
+        <a class="resource-link" href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">e-Gazette of India &rarr;</a>
+      </article>
+      <p class="resource-empty" id="knowledgeEmpty" hidden>No matching laws or resources. Try another search.</p>
+    </div>
+    <p class="resource-disclaimer">This directory links to authoritative sources and covers major central laws, regulators and professional standards relevant to Indian CA and accounting work. It does not reproduce every statute, state amendment, subordinate rule or later notification. Always confirm the currently effective official text, amendments, commencement dates and applicability before relying on a law.</p>
+
+    <div class="legal-library-heading reveal" style="margin-top:60px;">
+      <p class="section-label">State &amp; union territory portals</p>
+      <h3 class="resource-subhead">Official State Tax Websites</h3>
+      <p class="resources-intro">Choose a state or union territory to open its official tax department or government portal.</p>
+    </div>
+    <div class="state-tax-tools">
+      <label class="sr-only" for="stateTaxPortal">Choose a state or union territory tax website</label>
+      <select id="stateTaxPortal">
+        <option value="">Select a State or Union Territory</option>
+        <optgroup label="States">
+          <option value="https://apct.gov.in/apportal/">Andhra Pradesh</option>
+          <option value="https://arunachalpradesh.gov.in/">Arunachal Pradesh</option>
+          <option value="https://tax.assam.gov.in/">Assam</option>
+          <option value="https://www.biharcommercialtax.gov.in/">Bihar</option>
+          <option value="https://comtax.cg.nic.in/">Chhattisgarh</option>
+          <option value="https://goacomtax.gov.in/">Goa</option>
+          <option value="https://commercialtax.gujarat.gov.in/">Gujarat</option>
+          <option value="https://haryanatax.gov.in/">Haryana</option>
+          <option value="https://hptax.gov.in/">Himachal Pradesh</option>
+          <option value="https://jharkhandcomtax.gov.in/">Jharkhand</option>
+          <option value="https://ctax.kar.nic.in/">Karnataka</option>
+          <option value="https://kerala.gov.in/">Kerala</option>
+          <option value="https://mptax.mp.gov.in/">Madhya Pradesh</option>
+          <option value="https://www.mahagst.gov.in/">Maharashtra</option>
+          <option value="https://manipur.gov.in/">Manipur</option>
+          <option value="https://meghalaya.gov.in/">Meghalaya</option>
+          <option value="https://taxation.mizoram.gov.in/">Mizoram</option>
+          <option value="https://nagalandtax.nic.in/">Nagaland</option>
+          <option value="https://www.odishatax.gov.in/">Odisha</option>
+          <option value="https://taxation.punjab.gov.in/">Punjab</option>
+          <option value="https://rajtax.gov.in/">Rajasthan</option>
+          <option value="https://www.sikkim.gov.in/">Sikkim</option>
+          <option value="https://www.tn.gov.in/">Tamil Nadu</option>
+          <option value="https://tgct.gov.in/">Telangana</option>
+          <option value="https://taxes.tripura.gov.in/">Tripura</option>
+          <option value="https://comtax.up.nic.in/">Uttar Pradesh</option>
+          <option value="https://uk.gov.in/">Uttarakhand</option>
+          <option value="https://wbcomtax.gov.in/">West Bengal</option>
+        </optgroup>
+        <optgroup label="Union Territories">
+          <option value="https://andaman.gov.in/">Andaman and Nicobar Islands</option>
+          <option value="https://chandigarh.gov.in/dept_commercial_tax.htm">Chandigarh</option>
+          <option value="https://dnhctd.gov.in/">Dadra and Nagar Haveli and Daman and Diu</option>
+          <option value="https://dvat.gov.in/">Delhi</option>
+          <option value="https://jkcomtax.nic.in/">Jammu and Kashmir</option>
+          <option value="https://ladakh.nic.in/">Ladakh</option>
+          <option value="https://lakshadweep.gov.in/">Lakshadweep</option>
+          <option value="https://gst.py.gov.in/">Puducherry</option>
+        </optgroup>
+      </select>
+      <a class="btn-primary" id="openStateTaxPortal" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Open selected portal &rarr;</a>
+      <p class="state-tax-note">Some destinations are general government portals that host tax-department information. State VAT coverage and GST procedures vary; confirm current details with the relevant department.</p>
+    </div>
+
+    <div class="legal-library-heading reveal" style="margin-top:60px;">
+      <p class="section-label">Quick links</p>
+      <h3 class="resource-subhead">Useful CA, Tax &amp; Accounting Websites</h3>
+    </div>
+    <div class="legal-quicklinks stagger">
+      <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax e-Filing</a>
+      <a href="https://www.cbic.gov.in/" target="_blank" rel="noopener noreferrer">CBIC</a>
+      <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST Portal</a>
+      <a href="https://www.gstcouncil.gov.in/" target="_blank" rel="noopener noreferrer">GST Council</a>
+      <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">MCA</a>
+      <a href="https://www.icai.org/" target="_blank" rel="noopener noreferrer">ICAI</a>
+      <a href="https://www.icmai.in/" target="_blank" rel="noopener noreferrer">ICMAI</a>
+      <a href="https://www.icsi.edu/" target="_blank" rel="noopener noreferrer">ICSI</a>
+      <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">RBI</a>
+      <a href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">SEBI</a>
+      <a href="https://ibbi.gov.in/" target="_blank" rel="noopener noreferrer">IBBI</a>
+      <a href="https://www.nclt.gov.in/" target="_blank" rel="noopener noreferrer">NCLT</a>
+      <a href="https://www.irdai.gov.in/" target="_blank" rel="noopener noreferrer">IRDAI</a>
+      <a href="https://www.pfrda.org.in/" target="_blank" rel="noopener noreferrer">PFRDA</a>
+      <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer">EPFO</a>
+      <a href="https://www.esic.gov.in/" target="_blank" rel="noopener noreferrer">ESIC</a>
+      <a href="https://www.dgft.gov.in/CP/" target="_blank" rel="noopener noreferrer">DGFT</a>
+      <a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">India Code</a>
+      <a href="https://egazette.gov.in/" target="_blank" rel="noopener noreferrer">e-Gazette</a>
+      <a href="https://labour.gov.in/" target="_blank" rel="noopener noreferrer">Labour Ministry</a>
+    </div>
+
+    <div class="career-cta reveal">
+      <div>
+        <p class="section-label">Build your career with us</p>
+        <h3>Interested in joining Khaja &amp; Sait?</h3>
+        <p>Explore our careers page for articleship and professional opportunities.</p>
+      </div>
+      <a class="btn-primary" href="careers.html">Visit Careers &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TAX & ACCOUNTING RESOURCES ════════════════ -->
+<section id="resources">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">News, laws &amp; useful tools</p>
+      <h2 class="section-title">Tax &amp; Accounting Resource Centre</h2>
+      <div class="divider"></div>
+      <p class="resources-intro">A practical starting point for Indian tax and accounting updates, official legislation, and everyday financial calculations. Always verify rules, rates and deadlines with the relevant authority or a qualified professional.</p>
+    </div>
+
+    <div class="resource-block">
+      <div class="resource-heading-row reveal">
+        <div>
+          <p class="section-label">Latest coverage</p>
+          <h3 class="resource-subhead">Today’s Headlines</h3>
+        </div>
+        <div class="headline-actions">
+          <span class="resource-updated" id="headlineUpdated">Connecting to live headlines…</span>
+          <button class="headline-refresh" id="refreshHeadlines" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="headline-grid" id="headlinesList" aria-live="polite" aria-busy="true">
+        <p class="resource-empty" id="headlinesStatus" role="status">Connecting to the live headline service…</p>
+      </div>
+      <p class="resource-disclaimer">Headlines are fetched from publisher feeds and link to the original articles. Feed availability and publication frequency depend on each publisher.</p>
+    </div>
+
+    <div class="resource-block">
+      <div class="resource-heading-row reveal">
+        <div>
+          <p class="section-label">Quick estimates</p>
+          <h3 class="resource-subhead">Financial &amp; Tax Calculators</h3>
+        </div>
+        <a class="resource-link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Official income-tax portal &rarr;</a>
+      </div>
+      <div class="calculator-grid stagger">
+        <article class="calculator-card">
+          <h4>VAT Calculator</h4>
+          <p>Estimate VAT using the rate you enter. Rates and obligations vary by state and goods; confirm the applicable law before relying on the estimate.</p>
+          <form class="calculator-form" data-calculator="vat">
+            <div class="form-group"><label for="vatAmount">Amount (₹)</label><input id="vatAmount" name="amount" type="number" min="0" step="0.01" required placeholder="10000" /></div>
+            <div class="form-group"><label for="vatRate">VAT rate (%)</label><input id="vatRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="Enter applicable rate" /></div>
+            <div class="form-group"><label for="vatMode">Amount type</label><select id="vatMode" name="mode"><option value="exclusive">Before VAT</option><option value="inclusive">VAT included</option></select></div>
+            <button class="calculator-submit" type="submit">Calculate VAT</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>GST Calculator</h4>
+          <p>Calculate GST on a taxable value or extract GST from a tax-inclusive price.</p>
+          <form class="calculator-form" data-calculator="gst">
+            <div class="form-group"><label for="gstAmount">Amount (₹)</label><input id="gstAmount" name="amount" type="number" min="0" step="0.01" required placeholder="10000" /></div>
+            <div class="form-group"><label for="gstRate">GST rate (%)</label><input id="gstRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="18" /></div>
+            <div class="form-group"><label for="gstMode">Amount type</label><select id="gstMode" name="mode"><option value="exclusive">Before GST</option><option value="inclusive">GST included</option></select></div>
+            <div class="form-group"><label for="gstType">Supply</label><select id="gstType" name="type"><option value="intra">Within state (CGST + SGST)</option><option value="inter">Interstate (IGST)</option></select></div>
+            <button class="calculator-submit" type="submit">Calculate GST</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>Home Loan EMI</h4>
+          <p>Estimate monthly instalment, total repayment and total interest for a reducing-balance loan.</p>
+          <form class="calculator-form" data-calculator="emi">
+            <div class="form-group"><label for="loanAmount">Loan amount (₹)</label><input id="loanAmount" name="amount" type="number" min="1" step="1" required placeholder="5000000" /></div>
+            <div class="form-group"><label for="loanRate">Annual interest (%)</label><input id="loanRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="8.5" /></div>
+            <div class="form-group"><label for="loanYears">Term (years)</label><input id="loanYears" name="years" type="number" min="1" max="50" step="1" required placeholder="20" /></div>
+            <button class="calculator-submit" type="submit">Calculate EMI</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>Simple &amp; Compound Interest</h4>
+          <p>Compare simple interest with periodic compounding on a one-time principal.</p>
+          <form class="calculator-form" data-calculator="interest">
+            <div class="form-group"><label for="interestPrincipal">Principal (₹)</label><input id="interestPrincipal" name="principal" type="number" min="0" step="0.01" required placeholder="100000" /></div>
+            <div class="form-group"><label for="interestRate">Annual rate (%)</label><input id="interestRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="7" /></div>
+            <div class="form-group"><label for="interestYears">Duration (years)</label><input id="interestYears" name="years" type="number" min="0" max="100" step="0.1" required placeholder="5" /></div>
+            <div class="form-group"><label for="compoundFrequency">Compounds per year</label><select id="compoundFrequency" name="frequency"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option></select></div>
+            <button class="calculator-submit" type="submit">Compare interest</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>Monthly Investment Growth</h4>
+          <p>Project the future value of regular monthly investments using an assumed annual return.</p>
+          <form class="calculator-form" data-calculator="investment">
+            <div class="form-group"><label for="monthlyInvestment">Monthly investment (₹)</label><input id="monthlyInvestment" name="monthly" type="number" min="0" step="1" required placeholder="10000" /></div>
+            <div class="form-group"><label for="investmentRate">Assumed annual return (%)</label><input id="investmentRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="8" /></div>
+            <div class="form-group"><label for="investmentYears">Duration (years)</label><input id="investmentYears" name="years" type="number" min="1" max="100" step="1" required placeholder="10" /></div>
+            <button class="calculator-submit" type="submit">Project growth</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>TDS Estimator</h4>
+          <p>Estimate withholding from a payment using a rate you provide. Verify the applicable section and threshold.</p>
+          <form class="calculator-form" data-calculator="tds">
+            <div class="form-group"><label for="tdsPayment">Gross payment (₹)</label><input id="tdsPayment" name="amount" type="number" min="0" step="0.01" required placeholder="50000" /></div>
+            <div class="form-group"><label for="tdsRate">TDS rate (%)</label><input id="tdsRate" name="rate" type="number" min="0" max="100" step="0.01" required placeholder="10" /></div>
+            <button class="calculator-submit" type="submit">Estimate TDS</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>Depreciation Estimate</h4>
+          <p>Estimate first-year straight-line or written-down-value depreciation for planning purposes.</p>
+          <form class="calculator-form" data-calculator="depreciation">
+            <div class="form-group"><label for="assetCost">Asset cost (₹)</label><input id="assetCost" name="cost" type="number" min="0" step="0.01" required placeholder="500000" /></div>
+            <div class="form-group"><label for="assetLife">Useful life (years)</label><input id="assetLife" name="life" type="number" min="1" step="1" required placeholder="5" /></div>
+            <div class="form-group"><label for="assetSalvage">Salvage value (₹)</label><input id="assetSalvage" name="salvage" type="number" min="0" step="0.01" required placeholder="50000" /></div>
+            <div class="form-group"><label for="depreciationMethod">Method</label><select id="depreciationMethod" name="method"><option value="sl">Straight-line</option><option value="wdv">Written-down value</option></select></div>
+            <div class="form-group" id="wdvRateGroup" hidden><label for="wdvRate">WDV rate (%)</label><input id="wdvRate" name="rate" type="number" min="0" max="100" step="0.01" value="15" /></div>
+            <button class="calculator-submit" type="submit">Estimate depreciation</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+        <article class="calculator-card">
+          <h4>Accounting Ratios</h4>
+          <p>Calculate current ratio, working capital and operating margin from your figures.</p>
+          <form class="calculator-form" data-calculator="ratios">
+            <div class="form-group"><label for="currentAssets">Current assets (₹)</label><input id="currentAssets" name="assets" type="number" min="0" step="0.01" required placeholder="2500000" /></div>
+            <div class="form-group"><label for="currentLiabilities">Current liabilities (₹)</label><input id="currentLiabilities" name="liabilities" type="number" min="0" step="0.01" required placeholder="1000000" /></div>
+            <div class="form-group"><label for="operatingRevenue">Operating revenue (₹)</label><input id="operatingRevenue" name="revenue" type="number" min="0" step="0.01" required placeholder="5000000" /></div>
+            <div class="form-group"><label for="operatingProfit">Operating profit (₹)</label><input id="operatingProfit" name="profit" type="number" step="0.01" required placeholder="750000" /></div>
+            <button class="calculator-submit" type="submit">Calculate ratios</button>
+            <output class="calculator-result" aria-live="polite" hidden></output>
+          </form>
+        </article>
+      </div>
+      <p class="resource-disclaimer">Calculators provide indicative estimates only, not tax, investment, lending or accounting advice. They do not account for all fees, deductions, rounding rules, tax slabs, cess, surcharge, exemptions, day-count conventions or regulatory changes. For income-tax liability, use the current official Income Tax Department tools and seek professional advice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ BLOG ════════════════════ -->
+<section id="blog">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:60px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
+      <div>
+        <p class="section-label">Practice Areas</p>
+        <h2 class="section-title">Expertise Across the Firm</h2>
+        <div class="divider"></div>
+      </div>
+      <a href="#services" class="btn-outline" style="padding:12px 28px; font-size:11px;">View Services</a>
+    </div>
+    <div class="blog-grid stagger">
+      <div class="blog-card">
+        <div class="blog-img">
+          <svg class="blog-img-pattern" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="g1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="#4B5563"/></pattern></defs>
+            <rect width="400" height="180" fill="url(#g1)"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#4B5563" font-family="Georgia" font-size="32" font-weight="bold" opacity="0.2">AUDIT</text>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag">Audit &amp; Assurance</span>
+          </div>
+          <h3>A broad assurance practice</h3>
+          <p>The firm lists statutory, bank, tax, transfer-pricing, internal and investigation audits. Trusts, co-operative societies and NGOs are also included in its audit work.</p>
+          <a href="#services" class="read-more">Explore services &rarr;</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img">
+          <svg class="blog-img-pattern" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="g2" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="30" y2="30" stroke="#4B5563" stroke-width="0.3"/></pattern></defs>
+            <rect width="400" height="180" fill="url(#g2)"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#4B5563" font-family="Georgia" font-size="28" font-weight="bold" opacity="0.2">ITR</text>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag">Tax Consulting</span>
+          </div>
+          <h3>Domestic and international taxation</h3>
+          <p>Tax services cover assessments, appeals, transfer pricing and international matters, as well as tax updates, case-law research, opinions and tribunal representation.</p>
+          <a href="#services" class="read-more">Explore services &rarr;</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img">
+          <svg class="blog-img-pattern" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="g3" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="2" height="2" fill="#4B5563" opacity="0.5"/></pattern></defs>
+            <rect width="400" height="180" fill="url(#g3)"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#4B5563" font-family="Georgia" font-size="24" font-weight="bold" opacity="0.2">COMPLY</text>
+          </svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-tag">Compliance &amp; Advisory</span>
+          </div>
+          <h3>Compliance and corporate advisory</h3>
+          <p>Published services include company, LLP and FEMA compliance; board and records support; regulator representation; due diligence; M&amp;A; and India-entry support.</p>
+          <a href="#services" class="read-more">Explore services &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FAQ ════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <p class="section-label">Common Questions</p>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="divider"></div>
+        <p style="color:var(--mid); font-size:0.9rem; line-height:1.8;">
+          Have more questions? We're happy to help. Reach out to our team directly for personalised guidance.
+        </p>
+        <a href="#contact" class="btn-outline" style="margin-top:32px; display:inline-block; padding:14px 32px; font-size:11px;">Ask Us Anything</a>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question">What services does Khaja &amp; Sait provide? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The firm's published services include audit and assurance, compliance and advisory, tax consulting, and GST/VAT and sales-tax support. It also lists corporate transaction, transfer-pricing and international tax advisory.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Which types of audit are listed? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The firm lists statutory, bank, tax, transfer-pricing, internal, special and investigation audits, as well as audits for trusts, co-operative societies and NGOs.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Who does the firm serve? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Its published client profile includes domestic and multinational entities such as proprietorships, trusts, corporates, real-estate and FMCG businesses, multinational enterprises and export-oriented units.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does the firm handle international tax and cross-border work? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. The published service descriptions include international taxation, transfer pricing, cross-border transactions and agreements, and joint-venture and India-entry support.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What GST and VAT support is available? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The firm lists GST compliance and VAT support, including TIN and turnover guidance, registration, returns, tax deposits, amendments and online filing.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How can I contact the firm? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Call +91 98412 99072 or +91 88858 72272, or email Khaja642@hotmail.com or Khaja_sait@yahoo.co.in. The office is in Velachery, Chennai.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CONTACT ════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <p class="section-label">Get In Touch</p>
+        <h2>Let's Start a Conversation</h2>
+        <div class="divider"></div>
+        <p>Contact the firm about audit and assurance, compliance, tax consulting, GST/VAT or corporate advisory services.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">&#x1F4CD;</div>
+            <div>
+              <div class="contact-item-label">Office Address</div>
+              <div class="contact-item-val">No. 7, Sheshadripuram, 1st Main Road, Baby Nagar, Taramani, Seshadripuram, Velachery, Chennai, Tamil Nadu 600042</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">&#x1F4DE;</div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-val"><a href="tel:+919841299072">+91 98412 99072</a><br/><a href="tel:+918885872272">+91 88858 72272</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">&#x2709;</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val"><a href="mailto:Khaja642@hotmail.com">Khaja642@hotmail.com</a><br/><a href="mailto:Khaja_sait@yahoo.co.in">Khaja_sait@yahoo.co.in</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" required placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="john@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Required</label>
+              <select id="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Audit &amp; Assurance</option>
+                <option>Compliance &amp; Advisory</option>
+                <option>Tax Consulting</option>
+                <option>GST, VAT &amp; Sales Tax</option>
+                <option>Corporate &amp; Transaction Advisory</option>
+                <option>International Tax &amp; Cross-Border Advisory</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" required placeholder="Tell us about your requirements..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">Send Message &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-logo">Khaja <span>&</span> Sait</span>
+        <p>Chartered accountants, corporate financial advisors and tax consultants serving clients since 1982.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Audit &amp; Assurance</a></li>
+          <li><a href="#services">Compliance &amp; Advisory</a></li>
+          <li><a href="#services">Tax Consulting</a></li>
+          <li><a href="#services">GST, VAT &amp; Sales Tax</a></li>
+          <li><a href="#services">Corporate &amp; International Advisory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#firm-particulars">Firm Particulars</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#blog">Practice Areas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Resources</h4>
+        <ul>
+          <li><a href="#legal-library">CA Knowledge Hub</a></li>
+          <li><a href="#legal-directory">Search laws &amp; standards</a></li>
+          <li><a href="#resources">Tax headlines &amp; calculators</a></li>
+          <li><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax Portal</a></li>
+          <li><a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">GST Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="daily-proverb">
+      <span class="daily-proverb-label">Proverb of the day</span>
+      <p id="dailyProverb" aria-live="polite">A penny saved is a penny earned.</p>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Khaja &amp; Sait. Chartered accountants since 1982.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════ JAVASCRIPT ════════════════════ -->
+<script>
+/* ─── Typewriter ────────────────────────────────────── */
+const phrases = ["Chartered Accountants Since 1982.", "Audit, Tax & Advisory.", "Domestic & International Expertise."];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const twEl = document.getElementById('typewriter');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function typewriter() {
+  if (reduceMotion.matches) {
+    twEl.textContent = phrases[0];
+    return;
+  }
+  const current = phrases[phraseIdx];
+  twEl.textContent = deleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+  let delay = deleting ? 50 : 90;
+  if (!deleting && charIdx === current.length + 1) { delay = 2200; deleting = true; }
+  else if (deleting && charIdx < 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; charIdx = 0; delay = 400; }
+  setTimeout(typewriter, delay);
+}
+if (reduceMotion.matches) {
+  twEl.textContent = phrases[0];
+} else {
+  typewriter();
+}
+
+/* ─── Navbar Scroll ─────────────────────────────────── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ─── Hamburger ─────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─── Scroll Reveal (IntersectionObserver) ──────────── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ─── Animated Number Counters ──────────────────────── */
+function animateCounter(el, target, duration) {
+  const suffix = el.dataset.suffix === undefined ? '+' : el.dataset.suffix;
+  let startTime = null;
+  function step(ts) {
+    if (!startTime) startTime = ts;
+    const progress = Math.min((ts - startTime) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(step);
+}
+const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target, +e.target.dataset.target, 1800);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => counterObs.observe(el));
+
+/* ─── Client Sectors Carousel ───────────────────────── */
+const track = document.getElementById('testiTrack');
+const cards = track.querySelectorAll('.testi-card');
+const dotsContainer = document.getElementById('testiDots');
+let current = 0;
+cards.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+});
+function getCardOffset(index) {
+  return cards[index].offsetLeft - track.offsetLeft;
+}
+function goTo(idx) {
+  current = (idx + cards.length) % cards.length;
+  const maxOffset = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const offset = Math.min(getCardOffset(current), maxOffset);
+  track.style.transform = `translateX(-${offset}px)`;
+  dotsContainer.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+document.getElementById('testiPrev').addEventListener('click', () => goTo(current - 1));
+document.getElementById('testiNext').addEventListener('click', () => goTo(current + 1));
+let autoplay = setInterval(() => goTo(current + 1), 5000);
+track.parentElement.addEventListener('mouseenter', () => clearInterval(autoplay));
+track.parentElement.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo(current + 1), 5000); });
+window.addEventListener('resize', () => goTo(current));
+
+/* ─── FAQ Accordion ─────────────────────────────────── */
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ─── Contact Form ──────────────────────────────────── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#4B5563';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }, 1500);
+}
+
+/* ─── Parallax Hero ─────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const scrolled = window.scrollY;
+  if (scrolled < window.innerHeight) {
+    const content = hero.querySelector('.hero-content');
+    content.style.transform = `translateY(${scrolled * 0.25}px)`;
+    content.style.opacity = 1 - scrolled / (window.innerHeight * 0.7);
+  }
+});
+
+/* ─── Knowledge Bank Search ─────────────────────────── */
+const knowledgeSearch = document.getElementById('knowledgeSearch');
+const knowledgeCards = [...document.querySelectorAll('.knowledge-card')];
+const knowledgeEmpty = document.getElementById('knowledgeEmpty');
+knowledgeSearch.addEventListener('input', () => {
+  const query = knowledgeSearch.value.trim().toLowerCase();
+  let visibleCount = 0;
+  knowledgeCards.forEach(card => {
+    const searchableText = `${card.dataset.search} ${card.textContent}`.toLowerCase();
+    const isMatch = searchableText.includes(query);
+    card.hidden = !isMatch;
+    if (isMatch) visibleCount++;
+  });
+  knowledgeEmpty.hidden = visibleCount > 0;
+});
+
+const stateTaxPortal = document.getElementById('stateTaxPortal');
+const openStateTaxPortal = document.getElementById('openStateTaxPortal');
+stateTaxPortal.addEventListener('change', () => {
+  const portalUrl = stateTaxPortal.value;
+  const selectedState = stateTaxPortal.options[stateTaxPortal.selectedIndex].textContent;
+  openStateTaxPortal.href = portalUrl || '#';
+  openStateTaxPortal.setAttribute('aria-disabled', String(!portalUrl));
+  openStateTaxPortal.tabIndex = portalUrl ? 0 : -1;
+  openStateTaxPortal.setAttribute('aria-label', portalUrl ? `Open ${selectedState} official tax portal in a new tab` : 'Select a state or union territory first');
+});
+
+/* ─── Financial Calculators ─────────────────────────── */
+const formatINR = value => new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 2
+}).format(value);
+const formatNumber = value => new Intl.NumberFormat('en-IN', {
+  maximumFractionDigits: 2
+}).format(value);
+
+function showCalculatorResult(form, markup) {
+  const output = form.querySelector('.calculator-result');
+  output.innerHTML = markup;
+  output.hidden = false;
+}
+
+document.querySelectorAll('.calculator-form').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(form).entries());
+    const number = name => Number(values[name]);
+    let result;
+
+    switch (form.dataset.calculator) {
+      case 'vat': {
+        const amount = number('amount');
+        const rate = number('rate') / 100;
+        const taxableValue = values.mode === 'inclusive' ? amount / (1 + rate) : amount;
+        const tax = values.mode === 'inclusive' ? amount - taxableValue : amount * rate;
+        const total = taxableValue + tax;
+        result = `<strong>Taxable value:</strong> ${formatINR(taxableValue)}<br><strong>VAT:</strong> ${formatINR(tax)}<br><strong>Total amount:</strong> ${formatINR(total)}<br>Estimate only; applicable state law and rate are not checked.`;
+        break;
+      }
+      case 'gst': {
+        const amount = number('amount');
+        const rate = number('rate') / 100;
+        const taxableValue = values.mode === 'inclusive' ? amount / (1 + rate) : amount;
+        const tax = values.mode === 'inclusive' ? amount - taxableValue : amount * rate;
+        const total = taxableValue + tax;
+        const taxBreakdown = values.type === 'inter'
+          ? `IGST: ${formatINR(tax)}`
+          : `CGST: ${formatINR(tax / 2)} · SGST: ${formatINR(tax / 2)}`;
+        result = `<strong>Taxable value:</strong> ${formatINR(taxableValue)}<br><strong>${taxBreakdown}</strong><br><strong>Total amount:</strong> ${formatINR(total)}`;
+        break;
+      }
+      case 'emi': {
+        const principal = number('amount');
+        const monthlyRate = number('rate') / 1200;
+        const months = number('years') * 12;
+        const growth = Math.pow(1 + monthlyRate, months);
+        const emi = monthlyRate === 0 ? principal / months : principal * monthlyRate * growth / (growth - 1);
+        const total = emi * months;
+        result = `<strong>Monthly EMI:</strong> ${formatINR(emi)}<br><strong>Total interest:</strong> ${formatINR(total - principal)}<br><strong>Total repayment:</strong> ${formatINR(total)}`;
+        break;
+      }
+      case 'interest': {
+        const principal = number('principal');
+        const annualRate = number('rate') / 100;
+        const years = number('years');
+        const frequency = number('frequency');
+        const simpleInterest = principal * annualRate * years;
+        const compoundTotal = principal * Math.pow(1 + annualRate / frequency, frequency * years);
+        result = `<strong>Simple interest:</strong> ${formatINR(simpleInterest)} (total: ${formatINR(principal + simpleInterest)})<br><strong>Compound interest:</strong> ${formatINR(compoundTotal - principal)} (total: ${formatINR(compoundTotal)})`;
+        break;
+      }
+      case 'investment': {
+        const monthly = number('monthly');
+        const monthlyRate = number('rate') / 1200;
+        const months = number('years') * 12;
+        const growth = Math.pow(1 + monthlyRate, months);
+        const futureValue = monthlyRate === 0 ? monthly * months : monthly * ((growth - 1) / monthlyRate);
+        const invested = monthly * months;
+        result = `<strong>Estimated value:</strong> ${formatINR(futureValue)}<br><strong>Total contributions:</strong> ${formatINR(invested)}<br><strong>Estimated growth:</strong> ${formatINR(futureValue - invested)}`;
+        break;
+      }
+      case 'tds': {
+        const payment = number('amount');
+        const tds = payment * number('rate') / 100;
+        result = `<strong>Estimated TDS:</strong> ${formatINR(tds)}<br><strong>Estimated net payment:</strong> ${formatINR(payment - tds)}<br>Uses only the rate entered; applicability and thresholds are not checked.`;
+        break;
+      }
+      case 'depreciation': {
+        const cost = number('cost');
+        const life = number('life');
+        const salvage = number('salvage');
+        if (salvage > cost) {
+          showCalculatorResult(form, '<strong>Check your inputs:</strong> salvage value cannot exceed asset cost.');
+          return;
+        }
+        const depreciation = values.method === 'wdv'
+          ? cost * number('rate') / 100
+          : (cost - salvage) / life;
+        result = `<strong>First-year depreciation:</strong> ${formatINR(depreciation)}<br><strong>Estimated closing book value:</strong> ${formatINR(cost - depreciation)}<br>${values.method === 'wdv' ? 'WDV estimate; salvage value is not applied to this method.' : 'Straight-line estimate based on useful life and salvage value.'}`;
+        break;
+      }
+      case 'ratios': {
+        const assets = number('assets');
+        const liabilities = number('liabilities');
+        const revenue = number('revenue');
+        const profit = number('profit');
+        const currentRatio = liabilities === 0 ? 'Not defined (no current liabilities)' : `${formatNumber(assets / liabilities)} : 1`;
+        const operatingMargin = revenue === 0 ? 'Not defined (no operating revenue)' : `${formatNumber(profit / revenue * 100)}%`;
+        result = `<strong>Current ratio:</strong> ${currentRatio}<br><strong>Working capital:</strong> ${formatINR(assets - liabilities)}<br><strong>Operating margin:</strong> ${operatingMargin}`;
+        break;
+      }
+      default:
+        return;
+    }
+
+    if (typeof result === 'string' && /(?:NaN|Infinity|∞)/.test(result)) {
+      showCalculatorResult(form, '<strong>Calculation out of range.</strong> Please check the values and try a smaller duration or amount.');
+      return;
+    }
+    showCalculatorResult(form, result);
+  });
+});
+
+const depreciationMethod = document.getElementById('depreciationMethod');
+const wdvRateGroup = document.getElementById('wdvRateGroup');
+depreciationMethod.addEventListener('change', () => {
+  wdvRateGroup.hidden = depreciationMethod.value !== 'wdv';
+});
+
+/* ─── Live Headlines ────────────────────────────────── */
+const headlinesList = document.getElementById('headlinesList');
+const headlineUpdated = document.getElementById('headlineUpdated');
+const refreshHeadlines = document.getElementById('refreshHeadlines');
+
+function showHeadlinesMessage(message, linkLabel, linkUrl, showRetry = false) {
+  headlinesList.replaceChildren();
+  const status = document.createElement('p');
+  status.className = 'resource-empty';
+  status.setAttribute('role', 'status');
+  headlinesList.appendChild(status);
+  status.appendChild(document.createTextNode(message));
+  if (linkLabel && linkUrl) {
+    const link = document.createElement('a');
+    link.className = 'resource-link';
+    link.href = linkUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = linkLabel;
+    status.appendChild(document.createElement('br'));
+    status.appendChild(link);
+  }
+  if (showRetry) {
+    const retry = document.createElement('button');
+    retry.className = 'headline-refresh';
+    retry.type = 'button';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', loadHeadlines);
+    status.appendChild(document.createElement('br'));
+    status.appendChild(document.createElement('br'));
+    status.appendChild(retry);
+  }
+}
+
+function renderHeadlines(items) {
+  headlinesList.replaceChildren();
+  items.slice(0, 6).forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'headline-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'headline-meta';
+    const published = new Date(item.publishedAt);
+    const dateText = Number.isNaN(published.getTime())
+      ? 'Recently published'
+      : published.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    meta.textContent = `${dateText} · ${item.source}`;
+
+    const title = document.createElement('h4');
+    title.textContent = item.title;
+
+    const summary = document.createElement('p');
+    summary.textContent = item.summary || 'Open the original publisher article for details.';
+
+    const link = document.createElement('a');
+    link.className = 'resource-link';
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Read original article →';
+
+    card.append(meta, title, summary, link);
+    headlinesList.appendChild(card);
+  });
+}
+
+async function loadHeadlines() {
+  refreshHeadlines.disabled = true;
+  refreshHeadlines.textContent = 'Loading…';
+  headlinesList.setAttribute('aria-busy', 'true');
+  if (window.location.protocol === 'file:') {
+    showHeadlinesMessage(
+      'This page is opened directly from a file, so its headline function cannot run. Deploy the site with the functions/api/headlines.js function to enable live headlines.',
+      'Browse latest tax coverage',
+      'https://economictimes.indiatimes.com/wealth/tax'
+    );
+    headlineUpdated.textContent = 'Headline function not deployed';
+    headlinesList.setAttribute('aria-busy', 'false');
+    refreshHeadlines.disabled = false;
+    refreshHeadlines.textContent = 'Refresh';
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/headlines', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error('The /api/headlines endpoint was not found. Deploy the site together with functions/api/headlines.js.');
+      }
+      throw new Error(`Headline service returned HTTP ${response.status}.`);
+    }
+    const data = await response.json();
+    if (!Array.isArray(data.items) || data.items.length === 0) {
+      throw new Error('The publishers did not return any current tax or accounting headlines.');
+    }
+    renderHeadlines(data.items);
+    const updated = new Date(data.updatedAt);
+    headlineUpdated.textContent = Number.isNaN(updated.getTime())
+      ? 'Latest publisher headlines'
+      : `Updated ${updated.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`;
+  } catch (error) {
+    console.error('Could not load current headlines:', error);
+    const message = error.name === 'TimeoutError' || error.name === 'AbortError'
+      ? 'The headline request timed out.'
+      : error.message || 'The headline service could not be reached.';
+    showHeadlinesMessage(
+      `${message} Deploy and serve this site with its headline function, then try again.`,
+      'Open the Economic Times tax news page',
+      'https://economictimes.indiatimes.com/wealth/tax',
+      true
+    );
+    headlineUpdated.textContent = 'Headlines temporarily unavailable';
+  } finally {
+    headlinesList.setAttribute('aria-busy', 'false');
+    refreshHeadlines.disabled = false;
+    refreshHeadlines.textContent = 'Refresh';
+  }
+}
+refreshHeadlines.addEventListener('click', loadHeadlines);
+
+function scheduleDailyHeadlineRefresh() {
+  const now = new Date();
+  const nextRefresh = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  window.setTimeout(() => {
+    loadHeadlines();
+    scheduleDailyHeadlineRefresh();
+  }, nextRefresh.getTime() - now.getTime());
+}
+loadHeadlines();
+scheduleDailyHeadlineRefresh();
+
+/* ─── Daily Proverb ─────────────────────────────────── */
+const proverbs = [
+  'A penny saved is a penny earned.',
+  'Honesty is the best policy.',
+  'Time is money.',
+  'Well begun is half done.',
+  'Trust, but verify.',
+  'Measure twice, cut once.',
+  'A stitch in time saves nine.',
+  'Look before you leap.',
+  'Where there is a will, there is a way.',
+  'Actions speak louder than words.',
+  'Slow and steady wins the race.',
+  'Knowledge is power.',
+  'Make hay while the sun shines.',
+  'A good name is better than riches.',
+  'Little by little, a little becomes a lot.',
+  'The early bird catches the worm.',
+  'A journey of a thousand miles begins with a single step.',
+  'Do not put all your eggs in one basket.',
+  'A bird in the hand is worth two in the bush.',
+  'Necessity is the mother of invention.',
+  'Better safe than sorry.',
+  'Fortune favours the prepared.',
+  'A smooth sea never made a skilled sailor.',
+  'Clear accounts make good business.',
+  'Diligence is the mother of good fortune.',
+  'An ounce of prevention is worth a pound of cure.',
+  'A good beginning makes a good ending.',
+  'Wisdom is better than gold.',
+  'Great oaks from little acorns grow.',
+  'Every little bit helps.',
+  'By the yard it is hard; by the inch it is a cinch.'
+];
+const dailyProverb = document.getElementById('dailyProverb');
+function updateDailyProverb() {
+  const today = new Date();
+  const dayNumber = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+  dailyProverb.textContent = proverbs[((dayNumber % proverbs.length) + proverbs.length) % proverbs.length];
+  const nextMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  window.setTimeout(updateDailyProverb, nextMidnight.getTime() - today.getTime());
+}
+updateDailyProverb();
+</script>
+</body>
+</html>
